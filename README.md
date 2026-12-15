@@ -1,8 +1,14 @@
-# Rannov Control + Íris
+# Íris — a inteligência que vive no seu computador
 
-Central de comando do computador por toque e por voz, com uma assistente de IA que roda **inteira no próprio PC**, sem nuvem e sem mensalidade.
+**Você chama pelo nome. Ela ouve, entende, decide e faz.**
 
-Um painel que abre no PC e no celular mostra o computador em tempo real e controla som, telas, programas, agenda e jogos. Junto vem a **Íris**: você chama pelo nome, fala normalmente e ela responde com voz própria e executa a ação.
+A Íris não é um painel de monitoramento nem mais um assistente de voz de nuvem. É uma presença inteligente que mora na sua máquina: escuta com cancelamento de eco de verdade, percebe quando você termina de falar sem apertar botão, pensa com um modelo de linguagem rodando localmente, escolhe entre 63 ferramentas para agir no Windows — agenda, áudio por programa, telas, jogos, arquivos, casa — e responde com voz própria, em fluxo, em cerca de 2 segundos. Você pode interrompê-la falando por cima, como numa conversa de verdade. E ela confirma em voz alta antes de qualquer ação perigosa.
+
+Tudo isso sem nuvem, sem mensalidade e sem mandar sua voz para servidor de ninguém: reconhecimento de fala, cérebro, voz sintetizada e holograma 3D rodam no próprio PC, num hardware comum de jogos. Custo de operação: R$ 0.
+
+É um sistema vivo, em evolução contínua: nasceu em novembro de 2026 e já está na versão 13.10, com cada problema real encontrado, pesquisado, resolvido e documentado. 36,9 mil linhas de código, 167 rotas de API, 1.329 funções — construído em 23 dias.
+
+O **Rannov Control** é o corpo dela: o painel que abre no PC e no celular, mostra o computador em tempo real e controla som, telas, programas, agenda e jogos por toque e por voz.
 
 ![Painel no PC](docs/prints/01-painel-inicio.png)
 
