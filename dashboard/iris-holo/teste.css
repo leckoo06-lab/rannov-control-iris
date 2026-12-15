@@ -1,0 +1,4 @@
+html,body{margin:0;height:100%;background:#000;color:#9cf;font:13px system-ui}
+#jarvis-stage{position:absolute;inset:0}#jarvis-stage canvas{width:100%;height:100%;display:block}
+#barra{position:fixed;left:8px;bottom:8px;display:flex;gap:6px;z-index:2}
+button{background:#0a1a2a;color:#9cf;border:1px solid #246;padding:6px 10px;border-radius:6px}

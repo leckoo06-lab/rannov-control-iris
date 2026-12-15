@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080D14">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="RANNOV">
+  <meta name="format-detection" content="telephone=no">
+  <title>RANNOV CONTROL</title>
+  <link rel="manifest" href="/assets/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/app.css?v=12.4">
+  <link rel="stylesheet" href="/assets/luther.css?v=13.1">
+</head>
+<body data-current-view="home">
+
+  <!-- Ícones (traço, cor atual) -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h4.5v-6h4v6h4.5V10"/></symbol>
+      <symbol id="i-perf" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+      <symbol id="i-control" viewBox="0 0 24 24"><path d="M12 3v8M7.2 6.3a7.5 7.5 0 1 0 9.6 0"/></symbol>
+      <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.2"/></symbol>
+      <symbol id="i-pad" viewBox="0 0 24 24"><path d="M7 7.5h10a5 5 0 0 1 5 5v1.2a3.3 3.3 0 0 1-6 1.9l-1-1.6H9l-1 1.6a3.3 3.3 0 0 1-6-1.9v-1.2a5 5 0 0 1 5-5zM7 10v4M5 12h4"/><circle cx="16" cy="11" r=".6"/><circle cx="18" cy="13" r=".6"/></symbol>
+      <symbol id="i-exit" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3.5M12 3v3.5M15 3v3.5M9 17.5V21M12 17.5V21M15 17.5V21M3 9h3.5M3 12h3.5M3 15h3.5M17.5 9H21M17.5 12H21M17.5 15H21"/></symbol>
+      <symbol id="i-temp" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 9v7M16.5 6h2.5M16.5 9h2"/></symbol>
+      <symbol id="i-ram" viewBox="0 0 24 24"><path d="M2.5 7h19v9h-19zM6 10v3M10 10v3M14 10v3M18 10v3M5 16v3M9 16v3M15 16v3M19 16v3"/></symbol>
+      <symbol id="i-gpu" viewBox="0 0 24 24"><path d="M2 6h17v11H2zM19 9h3M19 12h3M4 17v3M8 17v3"/><circle cx="8.5" cy="11.5" r="3"/><path d="M14 9.5h2.5M14 12h2.5M14 14.5h2.5"/></symbol>
+      <symbol id="i-vram" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M8 2v3M12 2v3M16 2v3M8 19v3M12 19v3M16 19v3M2 9h3M2 15h3M19 9h3M19 15h3M8.5 10h7M8.5 14h7"/></symbol>
+      <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
+      <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19zM12 10v4.5M12 17.2v.3"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+      <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4.5H9"/></symbol>
+      <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8M7.2 6.3a7.5 7.5 0 1 0 9.6 0"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+      <symbol id="i-playpause" viewBox="0 0 24 24"><path d="M4 5v14l9-7zM15 5v14M20 5v14"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5v14l10-7zM18.5 5v14"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5v14L9 12zM5.5 5v14"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16.5 9.5l5 5M21.5 9.5l-5 5"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.5M3.5 12h.5M3.5 18h.5"/></symbol>
+      <symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 20v-3M9 20v-7M14 20v-11M19 20V4"/></symbol>
+      <symbol id="i-big" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="13" rx="1.5"/><path d="M8 21h8M12 17.5V21M10 8.5v5l4-2.5z"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-win" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1.5"/><path d="M3 8.5h18M6 6.5h.5M8.5 6.5h.5"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5h6l2 2h10v10.5H3z"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+      <symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M12 10c-1-3 0-6.5 3-6.5 2.5 0 2.5 3.5-1 5.2M14 12c3-1 6.5 0 6.5 3 0 2.5-3.5 2.5-5.2-1M12 14c1 3 0 6.5-3 6.5-2.5 0-2.5-3.5 1-5.2M10 12c-3 1-6.5 0-6.5-3 0-2.5 3.5-2.5 5.2 1"/></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24"><rect x="2.5" y="5" width="12" height="9" rx="1"/><rect x="9.5" y="10" width="12" height="9" rx="1"/><path d="M5 8h1M12 13h1"/></symbol>
+      <symbol id="i-broom" viewBox="0 0 24 24"><path d="M14 3l-3.5 8M6 12h9l3 9H3zM9 21l1-5M13 21l-.5-5"/></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="10.5" r="2.6"/><path d="M6.5 10.5c1.5-2.4 3.3-3.6 5.5-3.6s4 1.2 5.5 3.6c-1.5 2.4-3.3 3.6-5.5 3.6s-4-1.2-5.5-3.6z"/></symbol>
+      <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5"/><path d="M12 11.5a3 3 0 0 1 2 5.2V18h-4v-1.3a3 3 0 0 1 2-5.2z"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.5 11.5 20.5 4l-5 16-3.5-6.5zM12 13.5l8.5-9.5"/></symbol>
+    </defs>
+  </svg>
+
+  <main class="app-shell">
+
+    <!-- ===== Cabeçalho ===== -->
+    <header class="topbar">
+      <div class="brand hud">
+        <span class="brand-mark" aria-hidden="true"><span>R</span></span>
+        <div class="brand-text">
+          <strong>RANNOV <span>CONTROL</span></strong>
+          <p id="computer-name">Aguardando computador</p>
+        </div>
+      </div>
+
+      <nav class="primary-nav hud" aria-label="Navegação principal">
+        <button type="button" class="nav-button is-active" data-view-target="home"><svg class="ico"><use href="#i-home"/></svg><span class="lbl">INÍCIO</span><span class="lbl-s">INÍCIO</span></button>
+        <button type="button" class="nav-button" data-view-target="performance"><svg class="ico"><use href="#i-perf"/></svg><span class="lbl">DESEMPENHO</span><span class="lbl-s">DESEMP.</span></button>
+        <button type="button" class="nav-button" data-view-target="control"><svg class="ico"><use href="#i-control"/></svg><span class="lbl">CONTROLE</span><span class="lbl-s">CONTROLE</span></button>
+        <button type="button" class="nav-button" data-view-target="audio"><svg class="ico"><use href="#i-audio"/></svg><span class="lbl">ÁUDIO</span><span class="lbl-s">ÁUDIO</span></button>
+        <button type="button" class="nav-button" data-view-target="settings"><svg class="ico"><use href="#i-gear"/></svg><span class="lbl">CONFIGURAÇÕES</span><span class="lbl-s">CONFIG.</span></button>
+        <button type="button" class="nav-button play-button" data-view-target="game"><svg class="ico"><use href="#i-pad"/></svg><span class="lbl">MODO JOGAR</span><span class="lbl-s">JOGAR</span></button>
+        <button type="button" class="nav-button switch-button" data-switch-open title="Trocar a janela da frente no PC"><svg class="ico"><use href="#i-swap"/></svg><span class="lbl">TELAS</span><span class="lbl-s">TELAS</span></button>
+        <button type="button" class="nav-button luther-button" data-luther-open title="Falar com a Íris (assistente)"><span class="mini-orb" aria-hidden="true"></span><span class="lbl">ÍRIS</span><span class="lbl-s">ÍRIS</span></button>
+        <button type="button" class="nav-button phone-button" data-phone-open title="Conectar celular: QR code, compartilhar e usar o celular como mouse"><span class="ico-emoji" aria-hidden="true">📱</span><span class="lbl">CELULAR</span><span class="lbl-s">CELULAR</span></button>
+        <a class="nav-button logout-link" href="/sair" title="Encerrar sessão"><svg class="ico"><use href="#i-exit"/></svg><span class="lbl">SAIR</span><span class="lbl-s">SAIR</span></a>
+      </nav>
+
+      <button type="button" class="leve-btn hud" id="leve-btn" aria-pressed="false" title="Desliga a Íris (IA, voz, escuta, janela 3D) para o jogo rodar leve. Fica só temperatura e uso."><b>⚡ MODO LEVE</b><small>DESLIGADO · TOQUE P/ JOGAR</small></button>
+      <div class="conn-box hud">
+        <div class="connection" role="status" aria-live="polite"><i aria-hidden="true"></i><span id="connection-label">Conectando</span></div>
+        <p class="conn-host">PC: <span id="connection-host">--</span></p>
+        <b id="overall-status" class="overall" data-state="unavailable">MONITORAMENTO</b>
+      </div>
+
+      <button type="button" class="clock hud" id="clock-btn" title="Abrir a agenda" aria-label="Abrir a agenda"><time id="clock-time">--:--</time><span id="clock-date">Carregando data</span><i class="clock-cal" aria-hidden="true"><svg class="ico"><use href="#i-cal"/></svg><b id="clock-badge" hidden></b></i><b id="voice-ind" class="voice-ind" title="Escuta 'Ei, Íris' ligada no PC" hidden><svg class="ico"><use href="#i-mic"/></svg></b></button>
+    </header>
+
+    <!-- ===== Início ===== -->
+    <section class="view is-active" data-view="home">
+      <div class="metric-grid">
+        <article class="metric hero hud" data-card="cpu-usage" data-state="unavailable">
+          <header><svg class="ico card-ico"><use href="#i-cpu"/></svg><span>CPU</span></header>
+          <strong data-field="cpu-usage">--</strong>
+          <svg class="spark" data-spark="cpu-usage" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <em class="state-tag" data-state-tag="cpu-usage">○ AGUARDANDO</em>
+          <div class="gauge" data-gauge="cpu-usage"><i></i></div>
+          <small data-field="cpu-usage-note">Uso atual</small>
+        </article>
+        <article class="metric hud" data-card="cpu-temperature" data-state="unavailable">
+          <header><svg class="ico card-ico"><use href="#i-temp"/></svg><span>CPU TEMP</span></header>
+          <strong data-field="cpu-temperature">--</strong>
+          <svg class="spark" data-spark="cpu-temperature" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <em class="state-tag" data-state-tag="cpu-temperature">○ AGUARDANDO</em>
+          <div class="gauge" data-gauge="cpu-temperature"><i></i></div>
+          <small data-field="cpu-temperature-note">Sensor</small>
+        </article>
+        <article class="metric hud" data-card="ram" data-state="unavailable">
+          <header><svg class="ico card-ico"><use href="#i-ram"/></svg><span>RAM</span></header>
+          <strong data-field="ram">--</strong>
+          <svg class="spark" data-spark="ram" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <em class="state-tag" data-state-tag="ram">○ AGUARDANDO</em>
+          <div class="gauge" data-gauge="ram"><i></i></div>
+          <small data-field="ram-note">Uso</small>
+        </article>
+        <article class="metric hero hud" data-card="gpu-usage" data-state="unavailable">
+          <header><svg class="ico card-ico"><use href="#i-gpu"/></svg><span>GPU</span></header>
+          <strong data-field="gpu-usage">--</strong>
+          <svg class="spark" data-spark="gpu-usage" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <em class="state-tag" data-state-tag="gpu-usage">○ AGUARDANDO</em>
+          <div class="gauge" data-gauge="gpu-usage"><i></i></div>
+          <small data-field="gpu-usage-note">Uso atual</small>
+        </article>
+        <article class="metric hud" data-card="gpu-temperature" data-state="unavailable">
+          <header><svg class="ico card-ico"><use href="#i-temp"/></svg><span>GPU TEMP</span></header>
+          <strong data-field="gpu-temperature">--</strong>
+          <svg class="spark" data-spark="gpu-temperature" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <em class="state-tag" data-state-tag="gpu-temperature">○ AGUARDANDO</em>
+          <div class="gauge" data-gauge="gpu-temperature"><i></i></div>
+          <small data-field="gpu-temperature-note">Sensor</small>
+        </article>
+        <article class="metric hud" data-card="vram" data-state="unavailable">
+          <header><svg class="ico card-ico"><use href="#i-vram"/></svg><span>VRAM</span></header>
+          <strong data-field="vram">--</strong>
+          <svg class="spark" data-spark="vram" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <em class="state-tag" data-state-tag="vram">○ AGUARDANDO</em>
+          <div class="gauge" data-gauge="vram"><i></i></div>
+          <small data-field="vram-note">Memória de vídeo</small>
+        </article>
+      </div>
+
+      <div class="monitoring-grid">
+        <article class="monitoring-card storage-card hud">
+          <header><svg class="ico"><use href="#i-db"/></svg><span>ARMAZENAMENTO</span><strong id="storage-summary">Lendo discos…</strong></header>
+          <div id="disk-list"></div>
+        </article>
+        <article class="monitoring-card network-card hud">
+          <header><svg class="ico"><use href="#i-globe"/></svg><span>REDE</span><strong id="network-summary">Lendo rede…</strong></header>
+          <svg class="spark spark-net" data-spark="net" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <footer class="net-legend"><span class="lg down">■ Download</span><span class="lg up">■ Upload</span><small id="network-detail">Aguardando primeira medição</small></footer>
+        </article>
+        <article class="monitoring-card alerts-card hud">
+          <header><svg class="ico"><use href="#i-warn"/></svg><span>ALERTAS</span><strong id="alerts-summary">Verificando…</strong></header>
+          <ul id="alerts-list"></ul>
+          <footer class="system-state"><span>ESTADO GERAL</span><strong id="monitoring-detail">Lendo sensores reais…</strong><small id="uptime-label" title="Tempo desde que o servidor do painel foi iniciado">Servidor: --</small></footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Desempenho ===== -->
+    <section class="view" data-view="performance" hidden>
+      <div class="heading"><div><span>TELEMETRIA</span><h1>Desempenho em tempo real</h1></div><p>Atualização a cada <b id="refresh-label">2 s</b> · histórico desta sessão (últimas <b id="history-size">60</b> leituras)</p></div>
+      <div class="detail-grid">
+        <article class="hud" data-card="cpu-usage" data-state="unavailable"><header><span><svg class="ico"><use href="#i-cpu"/></svg>CPU</span><small data-field="cpu-temperature">--</small></header><em class="state-tag" data-state-tag="cpu-usage">○ AGUARDANDO</em><strong data-field="cpu-usage">--</strong><svg class="chart" data-spark="cpu-usage" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"></svg></article>
+        <article class="hud" data-card="gpu-usage" data-state="unavailable"><header><span><svg class="ico"><use href="#i-gpu"/></svg>GPU</span><small data-field="gpu-temperature">--</small></header><em class="state-tag" data-state-tag="gpu-usage">○ AGUARDANDO</em><strong data-field="gpu-usage">--</strong><svg class="chart" data-spark="gpu-usage" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"></svg></article>
+        <article class="hud" data-card="ram" data-state="unavailable"><header><span><svg class="ico"><use href="#i-ram"/></svg>RAM</span><small data-field="ram-note">--</small></header><em class="state-tag" data-state-tag="ram">○ AGUARDANDO</em><strong data-field="ram">--</strong><svg class="chart" data-spark="ram" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"></svg></article>
+        <article class="hud" data-card="vram" data-state="unavailable"><header><span><svg class="ico"><use href="#i-vram"/></svg>VRAM</span><small data-field="vram-note">--</small></header><em class="state-tag" data-state-tag="vram">○ AGUARDANDO</em><strong data-field="vram">--</strong><svg class="chart" data-spark="vram" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"></svg></article>
+      </div>
+      <div class="perf-grid">
+        <article class="hud panel" id="gpu-panel" data-state="unavailable">
+          <header><svg class="ico"><use href="#i-gpu"/></svg><span>PLACA DE VÍDEO</span><strong id="gpu-name">Aguardando</strong></header>
+          <dl class="kv">
+            <div><dt>CLOCK</dt><dd id="gpu-clock">--</dd></div>
+            <div><dt>MEMÓRIA</dt><dd id="gpu-memclock">--</dd></div>
+            <div><dt>POTÊNCIA</dt><dd id="gpu-power">--</dd></div>
+            <div><dt>VENTOINHA</dt><dd id="gpu-fan">--</dd></div>
+          </dl>
+        </article>
+        <article class="hud panel" id="cpu-panel" data-state="unavailable">
+          <header><svg class="ico"><use href="#i-cpu"/></svg><span>PROCESSADOR</span><strong id="cpu-cores">--</strong></header>
+          <div class="freq"><b id="cpu-freq" class="big-num">--</b><small id="cpu-freq-note">Frequência</small></div>
+          <div id="core-bars" class="core-bars" aria-label="Uso por núcleo"></div>
+        </article>
+        <article class="hud panel proc-panel" id="proc-panel">
+          <header><svg class="ico"><use href="#i-list"/></svg><span>PROCESSOS</span>
+            <div class="seg" role="group" aria-label="Ordenar por"><button type="button" data-proc-order="cpu" class="is-active" aria-pressed="true">CPU</button><button type="button" data-proc-order="memoria" aria-pressed="false">RAM</button></div></header>
+          <table id="proc-table"><thead><tr><th>Processo</th><th>CPU</th><th>RAM</th></tr></thead><tbody><tr><td colspan="3" class="empty">Medindo processos…</td></tr></tbody></table>
+        </article>
+        <article class="hud panel ping-panel" id="ping-panel" data-state="unavailable">
+          <header><svg class="ico"><use href="#i-signal"/></svg><span>PING</span><strong id="ping-target">--</strong></header>
+          <b id="ping-value" class="big-num">--</b>
+          <svg class="spark" data-spark="ping" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <em class="state-tag" id="ping-state">○ AGUARDANDO</em>
+        </article>
+      </div>
+      <p class="note hud"><b>Dados reais:</b> os gráficos usam apenas leituras recebidas desde que esta tela foi aberta. Nada é guardado no servidor.</p>
+    </section>
+
+    <!-- ===== Controle ===== -->
+    <section class="view control" data-view="control" hidden>
+      <div class="control-bar">
+        <div class="subtabs" role="tablist" aria-label="Controle">
+          <button type="button" role="tab" data-ctab="jogos" class="is-active" aria-selected="true"><svg class="ico"><use href="#i-pad"/></svg>JOGOS<span class="ct-long"> E ATALHOS</span></button>
+          <button type="button" role="tab" data-ctab="abertos" aria-selected="false"><svg class="ico"><use href="#i-win"/></svg>ABERTOS <b id="open-count"></b></button>
+          <button type="button" role="tab" data-ctab="fans" aria-selected="false" id="ctab-fans"><svg class="ico"><use href="#i-fan"/></svg>FANS/RGB</button>
+          <button type="button" role="tab" data-ctab="casa" aria-selected="false" id="ctab-casa"><svg class="ico"><use href="#i-house"/></svg>CASA</button>
+        </div>
+        <div class="power-panel" id="power-panel" data-state="unavailable" role="group" aria-label="Energia do PC">
+          <span class="pw-label"><svg class="ico"><use href="#i-power"/></svg><strong id="power-summary">Lendo…</strong><button type="button" id="power-enable" class="pw-enable" hidden title="Abrir Configurações > Painel para ativar">ATIVAR ›</button></span>
+          <div class="power-buttons">
+            <button type="button" class="hold pw-lock" data-power="bloquear" disabled title="Bloquear a tela do PC (segure)"><i class="fill" aria-hidden="true"></i><svg class="ico"><use href="#i-lock"/></svg><span>BLOQUEAR</span></button>
+            <button type="button" class="hold pw-sleep" data-power="suspender" disabled title="Suspender o PC (segure)"><i class="fill" aria-hidden="true"></i><svg class="ico"><use href="#i-moon"/></svg><span>SUSPENDER</span></button>
+            <button type="button" class="hold pw-restart" data-power="reiniciar" disabled title="Reiniciar o PC (segure)"><i class="fill" aria-hidden="true"></i><svg class="ico"><use href="#i-restart"/></svg><span>REINICIAR</span></button>
+            <button type="button" class="hold danger pw-off" data-power="desligar" disabled title="Desligar o PC (segure)"><i class="fill" aria-hidden="true"></i><svg class="ico"><use href="#i-power"/></svg><span>DESLIGAR</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="control-grid" data-csub="jogos">
+        <article class="hud panel games-panel" id="games-panel" data-state="unavailable">
+          <header><svg class="ico"><use href="#i-pad"/></svg><span>JOGOS</span>
+            <div class="seg origin-filter" role="group" aria-label="Filtrar por loja" id="origin-filter"></div>
+            <input id="game-search" class="mini-input game-search" type="search" placeholder="Buscar jogo" aria-label="Buscar jogo" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" hidden>
+            <strong id="steam-summary">Procurando jogos…</strong><time class="upd" id="games-upd"></time><button type="button" id="games-reload" class="mini-btn reload-btn" title="Procurar jogos instalados de novo (Steam, Epic, GOG, Ubisoft)" aria-label="Atualizar jogos">↻</button></header>
+          <div id="game-tiles" class="tiles"></div>
+        </article>
+        <article class="hud panel apps-panel" id="apps-panel">
+          <header><svg class="ico"><use href="#i-grid"/></svg><span>ATALHOS</span><strong id="apps-summary">Lendo atalhos…</strong></header>
+          <div id="app-tiles" class="app-tiles"></div>
+        </article>
+      </div>
+      <div class="fans-grid" id="fans-grid" data-csub="fans" hidden>
+        <article class="hud panel fans-panel" id="fans-panel" data-state="unavailable">
+          <header><svg class="ico"><use href="#i-fan"/></svg><span>VENTOINHAS</span><strong id="fans-summary">Lendo…</strong><time class="upd" id="fans-upd"></time><button type="button" id="fans-reload" class="mini-btn reload-btn" title="Ler os sensores de novo" aria-label="Atualizar ventoinhas">↻</button></header>
+          <ul id="fans-list" class="fans-list"></ul>
+          <p class="set-note" id="fans-note">--</p>
+        </article>
+        <article class="hud panel rgb-panel" id="rgb-panel" data-state="unavailable">
+          <header><svg class="ico"><use href="#i-bolt"/></svg><span>RGB · OPENRGB</span><strong id="rgb-summary">Lendo…</strong><time class="upd" id="rgb-upd"></time><button type="button" id="rgb-reload" class="mini-btn">↻ ATUALIZAR</button></header>
+          <div id="rgb-devs" class="rgb-devs" role="group" aria-label="Dispositivos RGB"></div>
+          <div class="rgb-ctl" id="rgb-ctl">
+            <div class="rgb-swatches" id="rgb-swatches" role="group" aria-label="Cores"></div>
+            <label class="rgb-bri">BRILHO <input id="rgb-bright" type="range" min="0" max="100" step="5" value="100" aria-label="Brilho"><em id="rgb-bright-v">100%</em></label>
+            <div class="rgb-acts">
+              <select id="rgb-mode" class="mini-select" aria-label="Efeito"></select>
+              <button type="button" id="rgb-apply" class="tune-btn">APLICAR COR</button>
+              <button type="button" id="rgb-off" class="tune-btn danger">APAGAR</button>
+            </div>
+          </div>
+          <div class="rgb-empty" id="rgb-empty" hidden></div>
+        </article>
+      </div>
+      <article class="hud panel open-panel" id="open-panel" data-csub="abertos" data-state="unavailable" hidden>
+        <header><svg class="ico"><use href="#i-win"/></svg><span>PROGRAMAS ABERTOS NO PC</span><strong id="open-summary">Lendo…</strong><time class="upd" id="open-upd"></time><button type="button" class="mini-btn screen-open-btn" data-screen-open title="Ver a tela do PC"><svg class="ico"><use href="#i-eye"/></svg>VER TELA</button><button type="button" id="open-reload" class="mini-btn">↻ ATUALIZAR</button></header>
+        <ul id="open-list" class="open-list"></ul>
+      </article>
+      <article class="hud panel casa-panel" id="casa-panel" data-csub="casa" data-state="unavailable" hidden>
+        <header><svg class="ico"><use href="#i-house"/></svg><span>CASA INTELIGENTE</span><strong id="casa-summary">Lendo…</strong><time class="upd" id="casa-upd"></time><button type="button" id="casa-reload" class="mini-btn reload-btn" aria-label="Ler os aparelhos de novo" title="Ler os aparelhos de novo">↻</button></header>
+        <div id="casa-list" class="casa-list"></div>
+      </article>
+      <div class="control-foot"><p id="power-note" class="panel-note">Lendo configuração…</p><p id="control-status" class="status-line" role="status" aria-live="polite"></p></div>
+    </section>
+
+    <!-- ===== Áudio ===== -->
+    <section class="view audio" data-view="audio" hidden>
+      <article class="hud panel out-panel" id="audio-out" data-state="unavailable">
+        <span class="out-label"><svg class="ico"><use href="#i-audio"/></svg><span>OUVIR<br>EM<time class="upd" id="out-upd"></time></span></span>
+        <div class="out-list" id="out-list" role="radiogroup" aria-label="Saída de som padrão do PC"><p class="empty">Lendo saídas…</p></div>
+        <form class="out-edit" id="out-edit" hidden>
+          <select id="out-edit-dev" class="mini-select" aria-label="Saída"></select>
+          <input id="out-edit-name" class="mini-input" maxlength="32" placeholder="Apelido (ex.: Home theater)" autocomplete="off" aria-label="Apelido">
+          <button type="submit" class="mini-btn">SALVAR</button>
+        </form>
+        <button type="button" id="out-edit-btn" class="mini-btn out-edit-btn" title="Dar apelidos às saídas"><svg class="ico"><use href="#i-edit"/></svg><span>APELIDOS</span></button>
+        <button type="button" id="out-reload" class="mini-btn reload-btn" title="Procurar saídas de som de novo (ex.: acabou de ligar o home theater)" aria-label="Atualizar saídas">↻</button>
+      </article>
+      <article class="hud panel boost-panel" id="audio-boost" hidden>
+        <span class="out-label">🎧<span>REFORÇO<br>DO FONE</span></span>
+        <div class="boost-list" id="boost-list" role="radiogroup" aria-label="Volume extra no fone (além dos 100% do Windows)"></div>
+        <small class="boost-hint">Volume extra só no fone, além dos 100% do Windows. Se distorcer, baixe.</small>
+      </article>
+      <article class="hud panel out-panel" id="audio-in" data-state="unavailable">
+        <span class="out-label"><svg class="ico"><use href="#i-mic"/></svg><span>FALAR<br>POR<time class="upd" id="in-upd"></time></span></span>
+        <div class="out-list" id="in-list" role="radiogroup" aria-label="Microfone padrão do PC (a Íris escuta este)"><p class="empty">Lendo microfones…</p></div>
+        <button type="button" id="in-reload" class="mini-btn reload-btn" title="Procurar microfones de novo (ex.: acabou de ligar o headset)" aria-label="Atualizar microfones">↻</button>
+      </article>
+      <article class="hud panel out-panel call-panel" id="audio-call" data-state="info">
+        <span class="out-label"><svg class="ico"><use href="#i-mic"/></svg><span>LIGA-<br>ÇÕES</span></span>
+        <div class="call-rows">
+          <div class="call-row"><b title="Onde você ouve quem está na ligação">📞 OUVIR A LIGAÇÃO EM</b><div class="app-chips" id="call-out" role="radiogroup" aria-label="Onde ouvir as ligações"></div></div>
+          <div class="call-row"><b title="Por qual microfone a outra pessoa te ouve">🎙 FALAR NA LIGAÇÃO POR</b><div class="app-chips" id="call-in" role="radiogroup" aria-label="Microfone das ligações"></div></div>
+        </div>
+        <small class="call-note">WhatsApp, Discord, Teams, Zoom. O resto do PC não muda.</small>
+      </article>
+      <div class="audio-grid">
+        <article class="hud panel master-panel" id="audio-master" data-state="unavailable">
+          <header><svg class="ico"><use href="#i-audio"/></svg><span>VOLUME GERAL</span><strong id="audio-device">Lendo áudio…</strong></header>
+          <div class="master-row">
+            <b id="audio-volume" class="big-num">--</b>
+            <div class="master-side">
+              <em class="state-tag" id="audio-state">○ AGUARDANDO</em>
+              <button type="button" id="audio-mute" class="toggle" aria-pressed="false" disabled><svg class="ico"><use href="#i-mute"/></svg><span>MUDO</span></button>
+            </div>
+          </div>
+          <input id="audio-slider" class="range" type="range" min="0" max="100" step="1" value="0" aria-label="Volume geral" disabled>
+          <div class="media-keys" role="group" aria-label="Controles de mídia">
+            <button type="button" data-media="anterior" disabled title="Faixa anterior"><svg class="ico"><use href="#i-prev"/></svg><span>ANTERIOR</span></button>
+            <button type="button" data-media="play_pause" class="main" disabled title="Tocar / pausar"><svg class="ico"><use href="#i-playpause"/></svg><span>PLAY/PAUSE</span></button>
+            <button type="button" data-media="proxima" disabled title="Próxima faixa"><svg class="ico"><use href="#i-next"/></svg><span>PRÓXIMA</span></button>
+            <button type="button" data-media="parar" disabled title="Parar"><svg class="ico"><use href="#i-stop"/></svg><span>PARAR</span></button>
+          </div>
+        </article>
+        <article class="hud panel mixer-panel" id="mixer-panel" data-state="unavailable">
+          <header><svg class="ico"><use href="#i-list"/></svg><span>CADA PROGRAMA</span><strong id="mixer-summary">--</strong></header>
+          <p class="mixer-hint">Todos tocam em <b id="mixer-default">…</b>. Toque num aparelho embaixo do programa só se ele deve tocar em outro lugar.</p>
+          <ul id="mixer-list"></ul>
+          <div id="app-rules" class="app-rules" hidden></div>
+        </article>
+      </div>
+      <article class="hud panel conn-panel" data-state="info">
+        <button type="button" class="conn-toggle" id="conn-toggle" aria-expanded="false"><svg class="ico"><use href="#i-list"/></svg><span>TODOS OS APARELHOS E ÚLTIMAS TROCAS</span><strong class="conn-sum">Lendo…</strong><em>VER ▾</em></button>
+        <div class="conn-map" data-conn-map hidden><p class="empty">Lendo aparelhos…</p></div>
+      </article>
+      <p id="audio-status" class="status-line" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- ===== Configurações ===== -->
+    <section class="view feature settings" data-view="settings" hidden>
+      <div class="settings-head"><div><span>ADMINISTRAÇÃO</span><h1 id="settings-title">Limites de alerta</h1></div>
+        <div class="subtabs" role="tablist" aria-label="Seções">
+          <button type="button" role="tab" data-subtab="limits" class="is-active" aria-selected="true">LIMITES</button>
+          <button type="button" role="tab" data-subtab="panel" aria-selected="false">PAINEL</button>
+          <button type="button" role="tab" data-subtab="prefs" aria-selected="false">TELA</button>
+          <button type="button" role="tab" data-subtab="security" aria-selected="false">SEGURANÇA</button>
+          <button type="button" role="tab" data-subtab="system" aria-selected="false">SISTEMA</button>
+          <button type="button" role="tab" data-subtab="logs" aria-selected="false">REGISTRO</button>
+          <button type="button" role="tab" data-subtab="luther" aria-selected="false">ÍRIS</button>
+          <button type="button" role="tab" data-subtab="rotina" aria-selected="false">ROTINA</button>
+          <button type="button" role="tab" data-subtab="casa" aria-selected="false" id="subtab-casa">CASA</button>
+          <button type="button" role="tab" data-subtab="ias" aria-selected="false" id="subtab-ias">MINHAS IAs</button>
+        </div>
+        <p id="settings-hint">As alterações são validadas e gravadas localmente no servidor. O uso de CPU usa referência fixa de 80% / 95%.</p></div>
+      <form id="alerts-form" data-subview="limits" class="alerts-form" novalidate>
+        <fieldset class="hud"><legend>RAM %</legend>
+          <label>RAM — atenção <input name="ram_atencao" type="number" inputmode="numeric" min="0" max="110" required></label>
+          <label>RAM — crítico <input name="ram_critico" type="number" inputmode="numeric" min="0" max="110" required></label>
+          <div class="limit-scale" data-scale="ram" aria-hidden="true"><i class="mk w"></i><i class="mk c"></i></div></fieldset>
+        <fieldset class="hud"><legend>VRAM %</legend>
+          <label>VRAM — atenção <input name="vram_atencao" type="number" inputmode="numeric" min="0" max="110" required></label>
+          <label>VRAM — crítico <input name="vram_critico" type="number" inputmode="numeric" min="0" max="110" required></label>
+          <div class="limit-scale" data-scale="vram" aria-hidden="true"><i class="mk w"></i><i class="mk c"></i></div></fieldset>
+        <fieldset class="hud"><legend>CPU °C</legend>
+          <label>CPU °C — atenção <input name="cpu_temp_atencao" type="number" inputmode="numeric" min="0" max="110" required></label>
+          <label>CPU °C — crítico <input name="cpu_temp_critico" type="number" inputmode="numeric" min="0" max="110" required></label>
+          <div class="limit-scale" data-scale="cpu_temp" aria-hidden="true"><i class="mk w"></i><i class="mk c"></i></div></fieldset>
+        <fieldset class="hud"><legend>GPU °C</legend>
+          <label>GPU °C — atenção <input name="gpu_temp_atencao" type="number" inputmode="numeric" min="0" max="110" required></label>
+          <label>GPU °C — crítico <input name="gpu_temp_critico" type="number" inputmode="numeric" min="0" max="110" required></label>
+          <div class="limit-scale" data-scale="gpu_temp" aria-hidden="true"><i class="mk w"></i><i class="mk c"></i></div></fieldset>
+        <fieldset class="hud"><legend>DISCO LIVRE %</legend>
+          <label>Disco livre % — atenção <input name="disco_livre_atencao" type="number" inputmode="numeric" min="0" max="100" required></label>
+          <label>Disco livre % — crítico <input name="disco_livre_critico" type="number" inputmode="numeric" min="0" max="100" required></label>
+          <div class="limit-scale inverse" data-scale="disco_livre" aria-hidden="true"><i class="mk w"></i><i class="mk c"></i></div></fieldset>
+        <div class="form-actions"><button type="submit">SALVAR LIMITES</button><em id="alerts-form-status">Carregando limites…</em><a class="settings-logout" href="/sair"><svg class="ico"><use href="#i-exit"/></svg>SAIR DA SESSÃO</a></div>
+      </form>
+      <div class="hud panel logs-panel" data-subview="logs" hidden>
+        <header><svg class="ico"><use href="#i-list"/></svg><span>REGISTRO DE AÇÕES</span><strong id="logs-summary">--</strong>
+          <select id="logs-clear-days" class="mini-select" aria-label="O que apagar"><option value="30">Apagar &gt; 30 dias</option><option value="7">Apagar &gt; 7 dias</option><option value="0">Apagar tudo</option></select>
+          <button type="button" id="logs-clear" class="mini-btn hold-mini" title="Segure para apagar"><i class="fill" aria-hidden="true"></i><span>SEGURE P/ LIMPAR</span></button>
+          <button type="button" id="logs-reload" class="mini-btn">ATUALIZAR</button></header>
+        <div class="table-wrap"><table id="log-table"><thead><tr><th>Quando</th><th>Ação</th><th>Detalhe</th><th>Origem</th><th>Resultado</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="panel-info set-grid" data-subview="panel" hidden>
+        <article class="hud panel" id="cfg-power-card"><header><svg class="ico"><use href="#i-power"/></svg><span>ENERGIA</span><strong id="cfg-energia">--</strong></header>
+          <div class="set-row"><span>Ações de energia pelo celular</span><button type="button" id="cfg-energia-on" class="hold tune-btn" hidden title="Segure 1,5 s para ativar"><i class="fill" aria-hidden="true"></i><span>SEGURE P/ ATIVAR</span></button><button type="button" id="cfg-energia-off" class="tune-btn" hidden>DESATIVAR</button></div>
+          <div class="set-row"><span>Espera para cancelar</span><select id="cfg-atraso" class="mini-select" aria-label="Espera para cancelar" disabled><option value="5">5 s</option><option value="10">10 s</option><option value="15">15 s</option><option value="30">30 s</option><option value="60">60 s</option></select></div>
+        </article>
+        <article class="hud panel" id="cfg-close-card"><header><svg class="ico"><use href="#i-win"/></svg><span>FECHAR PROGRAMAS</span><strong id="cfg-fechar">--</strong></header>
+          <div class="set-row"><span>Aba ABERTOS e Liberar recursos</span><button type="button" id="cfg-fechar-btn" class="tune-btn" disabled>--</button></div>
+          <p class="set-note">Processos do Windows, de outros usuários e o próprio Rannov nunca podem ser fechados.</p>
+        </article>
+        <article class="hud panel" id="cfg-ping-card"><header><svg class="ico"><use href="#i-signal"/></svg><span>PING</span><strong id="cfg-ping-now">--</strong></header>
+          <form class="set-row" id="cfg-ping-form" novalidate><input id="cfg-ping" class="mini-input" type="text" maxlength="253" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Endereço do ping"><button type="submit" class="tune-btn">SALVAR</button></form>
+          <div class="set-row"><span>Intervalo</span><select id="cfg-ping-int" class="mini-select" aria-label="Intervalo do ping"><option value="1">1 s</option><option value="2">2 s</option><option value="3">3 s</option><option value="5">5 s</option><option value="10">10 s</option><option value="30">30 s</option></select></div>
+        </article>
+        <article class="hud panel how"><header><svg class="ico"><use href="#i-lock"/></svg><span>PROTEÇÕES ATIVAS</span></header><ul class="checks"><li>Senha obrigatória; sessões só na memória do servidor</li><li>Comandos só com o cabeçalho do painel (X-Rannov) e registrados</li><li>Fechar, energia e opções: confirmação de uso único</li><li>Ativar energia exige segurar o botão</li></ul></article>
+      </div>
+      <div class="panel-info set-grid" data-subview="prefs" hidden>
+        <article class="hud panel"><header><svg class="ico"><use href="#i-restart"/></svg><span>ATUALIZAÇÃO DOS DADOS</span><strong id="pref-int-now">--</strong></header>
+          <div class="seg wide" id="pref-interval" role="group" aria-label="Intervalo de atualização"></div>
+          <p class="set-note">Intervalos menores deixam a tela mais viva; maiores gastam menos bateria do celular.</p>
+        </article>
+        <article class="hud panel"><header><svg class="ico"><use href="#i-home"/></svg><span>CARTÕES DO INÍCIO</span><strong id="pref-cards-now">--</strong></header>
+          <div class="check-grid" id="pref-cards"></div>
+        </article>
+        <article class="hud panel" id="pref-tabs-card"><header><svg class="ico"><use href="#i-fan"/></svg><span>ABAS EXTRAS</span><strong id="pref-tabs-now">--</strong></header>
+          <label class="check"><input type="checkbox" id="pref-fans"><span>Mostrar Ventoinhas/RGB em Controle</span></label>
+          <p class="set-note">Útil se o PC tiver OpenRGB ou LibreHardwareMonitor.</p>
+        </article>
+      </div>
+      <div class="panel-info set-grid" data-subview="security" hidden>
+        <form class="hud panel" id="pw-form" novalidate><header><svg class="ico"><use href="#i-lock"/></svg><span>TROCAR SENHA</span></header>
+          <label class="field">SENHA ATUAL<input id="pw-atual" type="password" autocomplete="current-password" maxlength="128"></label>
+          <label class="field">NOVA SENHA (6+)<input id="pw-nova" type="password" autocomplete="new-password" maxlength="128"></label>
+          <label class="field">REPETIR NOVA<input id="pw-nova2" type="password" autocomplete="new-password" maxlength="128"></label>
+          <div class="set-row"><button type="submit" class="tune-btn">TROCAR SENHA</button><p id="pw-status" class="status-line" role="status" aria-live="polite"></p></div>
+        </form>
+        <article class="hud panel"><header><svg class="ico"><use href="#i-globe"/></svg><span>SESSÕES ABERTAS</span><strong id="sess-summary">--</strong></header>
+          <ul id="sess-list" class="sess-list"></ul>
+          <div class="set-row"><button type="button" id="sess-end" class="tune-btn danger">ENCERRAR AS OUTRAS</button><a class="settings-logout" href="/sair"><svg class="ico"><use href="#i-exit"/></svg>SAIR DESTA</a></div>
+        </article>
+      </div>
+      <div class="panel-info set-grid sys-grid" data-subview="system" hidden>
+        <article class="hud panel"><header><svg class="ico"><use href="#i-info"/></svg><span>ESTE PC</span><strong id="sys-host">--</strong></header>
+          <dl class="kv kv-list"><div><dt>SISTEMA</dt><dd id="sys-os">--</dd></div><div><dt>PROCESSADOR</dt><dd id="sys-cpu">--</dd></div><div><dt>PLACA DE VÍDEO</dt><dd id="sys-gpu">--</dd></div><div><dt>MEMÓRIA</dt><dd id="sys-ram">--</dd></div></dl>
+        </article>
+        <article class="hud panel"><header><svg class="ico"><use href="#i-globe"/></svg><span>ACESSO</span><strong id="sys-version">--</strong></header>
+          <dl class="kv kv-list"><div><dt>ENDEREÇO NA REDE</dt><dd id="sys-ips">--</dd></div><div><dt>PORTA</dt><dd id="sys-port">--</dd></div><div><dt>PC LIGADO HÁ</dt><dd id="sys-boot">--</dd></div><div><dt>SERVIDOR HÁ</dt><dd id="sys-up">--</dd></div></dl>
+        </article>
+      </div>
+      <div class="panel-info set-grid luther-grid" data-subview="luther" hidden>
+        <article class="hud panel" id="cfg-ia-card"><header><span class="mini-orb" aria-hidden="true"></span><span>ÍRIS · IA</span><strong id="ia-summary">--</strong></header>
+          <dl class="kv kv-list"><div><dt>CHAVE ANTHROPIC</dt><dd id="ia-key">--</dd></div><div><dt>MODELO</dt><dd id="ia-model">--</dd></div><div><dt>PERGUNTAS HOJE</dt><dd id="ia-usage">--</dd></div></dl>
+          <p class="set-note" id="ia-note">A chave fica só no PC (nunca no celular). A Íris não pode desligar, reiniciar nem fechar programas.</p>
+        </article>
+        <article class="hud panel" id="cfg-mem-card"><header><svg class="ico"><use href="#i-bell"/></svg><span>MEMÓRIA</span><strong id="mem-summary">--</strong></header>
+          <dl class="kv kv-list"><div><dt>CONVERSAS</dt><dd id="mem-conv">--</dd></div><div><dt>FATOS GUARDADOS</dt><dd id="mem-nfatos">--</dd></div><div><dt>MEMÓRIA EM CADA PERGUNTA</dt><dd id="mem-tok">--</dd></div></dl>
+          <ul class="mem-fatos" id="mem-fatos" aria-label="Fatos que a Íris lembra"></ul>
+          <div class="set-row"><span>Apagar conversas, resumos e fatos</span><button type="button" id="mem-apagar" class="hold danger tune-btn" title="Segure 1,5 s para apagar toda a memória"><i class="fill" aria-hidden="true"></i><span>APAGAR MEMÓRIA</span></button></div>
+          <p class="set-note" id="mem-note">A memória fica só no PC (pasta dados\memoria). Diga "Íris, lembra que…" para guardar um fato. Senhas, chaves e números de cartão nunca são guardados.</p>
+        </article>
+        <article class="hud panel" id="cfg-voz-card"><header><svg class="ico"><use href="#i-mic"/></svg><span>"ÍRIS" NO PC</span><strong id="voz-summary">--</strong></header>
+          <div class="set-row"><span>Microfone do PC</span><button type="button" id="voz-on" class="hold tune-btn" hidden title="Segure 1,5 s para ligar"><i class="fill" aria-hidden="true"></i><span>SEGURE P/ LIGAR</span></button><button type="button" id="voz-off" class="tune-btn" hidden>DESLIGAR</button></div>
+          <form class="set-row" id="voz-frases-form" novalidate><input id="voz-frases" class="mini-input" type="text" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Frases de ativação (separe por vírgula)"><button type="submit" class="tune-btn">SALVAR</button></form>
+          <label class="check"><input type="checkbox" id="voz-conversa"><span>Modo conversa: depois da resposta, continuar sem dizer "Ei, Íris"</span></label>
+          <label class="check"><input type="checkbox" id="voz-encerrar-cmd" checked><span>Encerrar após comando: em pedido rápido (música, volume, abrir, luz, timer), confirma e para de ouvir</span></label>
+          <label class="check"><input type="checkbox" id="voz-falar"><span>Falar as respostas na caixa de som do PC</span></label>
+          <label class="check"><input type="checkbox" id="voz-alarmes"><span>Falar os lembretes da agenda no PC</span></label>
+          <p class="set-note" id="voz-note">--</p>
+        </article>
+        <article class="hud panel" id="cfg-fluida-card"><header><svg class="ico"><use href="#i-mic"/></svg><span>ESCUTA FLUIDA</span><strong id="fl-summary">--</strong></header>
+          <div class="set-row"><span>Escuta</span><div class="seg" id="fl-motor" role="group" aria-label="Tipo de escuta"><button type="button" data-escuta="fluida">FLUIDA</button><button type="button" data-escuta="classica">CLÁSSICA</button></div></div>
+          <dl class="kv kv-list"><div><dt>TRANSCRIÇÃO</dt><dd id="fl-stt">--</dd></div><div><dt>FIM DA FALA → VOZ</dt><dd id="fl-lat">--</dd></div><div><dt>DETALHE</dt><dd id="fl-lat-det">--</dd></div><div><dt>CONVERSA</dt><dd id="fl-turnos">--</dd></div></dl>
+          <label class="check"><input type="checkbox" id="fl-barge"><span>Interromper a Íris falando por cima (sem fone de ouvido o eco pode atrapalhar)</span></label>
+          <div class="set-row fl-sil"><span>Esperar silêncio</span><input type="range" id="fl-silencio" min="0.6" max="2.5" step="0.1" aria-label="Silêncio para terminar a fala (segundos)"><b id="fl-silencio-val">--</b></div>
+          <div class="set-row"><span>Processar no</span><select id="fl-disp" class="mini-select" aria-label="Onde o Whisper roda"><option value="auto">automático</option><option value="cuda">placa de vídeo</option><option value="cpu">processador</option></select></div>
+          <p class="set-note" id="fl-note">--</p>
+        </article>
+        <article class="hud panel" id="cfg-tts-card"><header><svg class="ico"><use href="#i-audio"/></svg><span>VOZ DA ÍRIS NO PC</span><strong id="tts-summary">--</strong></header>
+          <div class="set-row"><span>Motor</span><div class="seg" id="tts-motor" role="group" aria-label="Motor de voz"><button type="button" data-motor="piper">PIPER</button><button type="button" data-motor="windows">WINDOWS</button></div></div>
+          <div class="set-row"><span>Voz</span><select id="tts-voz" class="mini-select" aria-label="Voz do Piper"></select></div>
+          <div class="set-row tts-vel"><span>Velocidade</span><small aria-hidden="true">devagar</small><input type="range" id="tts-vel" min="0.6" max="1.3" step="0.05" dir="rtl" aria-label="Velocidade da fala"><small aria-hidden="true">rápido</small><b id="tts-vel-val">--</b></div>
+          <div class="set-row"><span id="tts-info">--</span><button type="button" id="tts-testar" class="tune-btn">▶ TESTAR VOZ</button></div>
+          <p class="set-note" id="tts-note">Piper: voz neural que roda no PC, sem internet. Sem ele instalado, a Íris usa a voz do Windows.</p>
+        </article>
+        <article class="hud panel" id="cfg-device-card"><header><svg class="ico"><use href="#i-bell"/></svg><span>NESTE APARELHO</span><strong id="dev-sound">--</strong></header>
+          <div class="set-row"><button type="button" id="sound-unlock" class="tune-btn">🔔 ATIVAR SOM</button><button type="button" id="alarm-test" class="tune-btn">TESTAR ALARME</button></div>
+          <label class="check"><input type="checkbox" id="tts-local"><span>Ler as respostas da Íris em voz alta aqui</span></label>
+          <p class="set-note">iPhone: o som dos alarmes só toca depois de um toque na tela (regra do iOS). Toque em ATIVAR SOM sempre que abrir o app.</p>
+        </article>
+        <article class="hud panel" id="cfg-ativ-card"><header><svg class="ico"><use href="#i-mic"/></svg><span>ATIVAÇÃO E VOZ DO DONO</span><strong id="at-summary">--</strong></header>
+          <div class="set-row"><span>Sensibilidade do "Ei, Íris"</span><div class="seg" id="at-sens" role="group" aria-label="Sensibilidade da ativação"><button type="button" data-sens="baixa">BAIXA</button><button type="button" data-sens="media">MÉDIA</button><button type="button" data-sens="alta">ALTA</button></div></div>
+          <p class="set-note" id="at-sens-note">BAIXA: só "Ei, Íris" bem no começo da fala. MÉDIA (recomendado): aceita um "ah" antes. ALTA: aceita em qualquer lugar (como na v11; mais ativação falsa). Toda ativação vai para o REGISTRO com o que foi ouvido.</p>
+          <dl class="kv kv-list"><div><dt>VOZ CADASTRADA</dt><dd id="loc-cad">--</dd></div><div><dt>MODELO</dt><dd id="loc-modelo">--</dd></div></dl>
+          <div class="loc-gravar" id="loc-gravar-box" hidden><p class="loc-texto" id="loc-texto">Leia em voz alta, no seu ritmo: "Hoje cedo eu passei um café, conferi a agenda da semana e separei o que precisa ser feito na oficina. Depois do almoço vou medir as chapas, revisar o orçamento e responder as mensagens dos clientes. Mais tarde quero jogar um pouco, mas antes preciso colocar o lixo pra fora e lavar a louça."</p><b id="loc-tempo">30 s</b><div class="loc-nivel" aria-hidden="true"><i id="loc-nivel-bar"></i><em id="loc-nivel-alvo"></em></div><small class="loc-nivel-txt" id="loc-nivel-txt" role="status" aria-live="polite">nível do microfone: --</small></div>
+          <p class="set-note" id="loc-aviso" hidden></p>
+          <div class="set-row"><span>Gravar ~30 s no microfone do PC</span><button type="button" id="loc-gravar" class="tune-btn">● GRAVAR MINHA VOZ</button><button type="button" id="loc-cancelar" class="tune-btn" hidden>CANCELAR</button></div>
+          <label class="check"><input type="checkbox" id="loc-ligado"><span>Só atender a minha voz no "Ei, Íris" do PC</span></label>
+          <label class="check"><input type="checkbox" id="at-midia"><span>Ficar mais exigente no "Ei, Íris" quando o PC estiver tocando vídeo/música</span></label>
+          <div class="set-row fl-sil"><span>Rigor</span><input type="range" id="loc-limiar" min="0.25" max="0.75" step="0.01" aria-label="Rigor da verificação de voz"><b id="loc-limiar-val">--</b></div>
+          <div class="set-row"><span>Apagar a voz cadastrada</span><button type="button" id="loc-apagar" class="hold danger tune-btn" title="Segure 1,5 s para apagar"><i class="fill" aria-hidden="true"></i><span>APAGAR VOZ</span></button></div>
+          <p class="set-note">Fica só no PC (dados\locutor.json, 256 números; o áudio NÃO é guardado). Serve para evitar ativação por TV ou outra pessoa. NÃO é senha: desligar, reiniciar e fechar programas continuam exigindo os botões e a confirmação.</p>
+        </article>
+        <article class="hud panel" id="cfg-poderes-card"><header><svg class="ico"><use href="#i-eye"/></svg><span>O QUE A ÍRIS PODE</span><strong id="po-summary">--</strong><button type="button" id="po-reload" class="mini-btn reload-btn" title="Ler de novo" aria-label="Ler de novo">↻</button></header>
+          <ul class="v12-list po-lista" id="po-lista" aria-label="Poderes da Íris agora"></ul>
+          <ul class="po-painel" id="po-painel" aria-label="Só no painel"></ul>
+          <p class="set-note">Lido agora da configuração do PC (nada inventado). É o mesmo que a Íris sabe sobre si; pergunte "Íris, o que você consegue fazer?" ou "como eu ligo o clima?".</p>
+        </article>
+        <article class="hud panel" id="cfg-casa-card"><header><svg class="ico"><use href="#i-house"/></svg><span>CASA INTELIGENTE</span><strong id="casa-cfg">--</strong></header>
+          <p class="set-note" id="casa-cfg-note">--</p>
+        </article>
+      </div>
+      <div class="panel-info set-grid rotina-grid" data-subview="rotina" hidden>
+        <article class="hud panel" id="cfg-brain-card"><header><span class="mini-orb" aria-hidden="true"></span><span>CÉREBRO DA ÍRIS</span><strong id="br-summary">--</strong></header>
+          <div class="set-row"><span>Usar</span><div class="seg" id="br-modo" role="group" aria-label="Cérebro"><button type="button" data-cerebro="auto">AUTO</button><button type="button" data-cerebro="nuvem">NUVEM</button><button type="button" data-cerebro="local">LOCAL</button></div></div>
+          <dl class="kv kv-list"><div><dt>EM USO AGORA</dt><dd id="br-ativo">--</dd></div><div><dt>MOTIVO</dt><dd id="br-motivo">--</dd></div><div><dt>LOCAL (OLLAMA)</dt><dd id="br-ollama">--</dd></div></dl>
+          <p class="set-note">AUTO: Claude (nuvem) e, se faltar chave, acabar o crédito ou cair a internet, o Ollama do PC assume sozinho. LOCAL não pesquisa na web nem vê a tela.</p>
+        </article>
+        <article class="hud panel" id="cfg-cuid-card"><header><svg class="ico"><use href="#i-bell"/></svg><span>CUIDADOR 24H</span><strong id="cu-summary">--</strong></header>
+          <label class="check"><input type="checkbox" id="cu-ligado" data-cu="ligado"><span>Íris puxa assunto (água, comida, pausa, descanso)</span></label>
+          <label class="check"><input type="checkbox" id="cu-falar" data-cu="falar_no_pc"><span>Falar no PC (senão só aparece aqui)</span></label>
+          <div class="set-row"><span>Quantas vezes</span><div class="seg" id="cu-freq" role="group" aria-label="Frequência"><button type="button" data-freq="baixa">POUCO</button><button type="button" data-freq="media">MÉDIO</button><button type="button" data-freq="alta">MAIS</button></div></div>
+          <div class="set-row"><span>Silêncio de</span><input type="time" id="cu-si" class="mini-input t" aria-label="Início do silêncio"><span>até</span><input type="time" id="cu-sf" class="mini-input t" aria-label="Fim do silêncio"></div>
+          <div class="set-row"><span>Máximo por dia</span><input type="number" id="cu-max" class="mini-input n" min="0" max="20" aria-label="Máximo de check-ins por dia"></div>
+          <div class="chk-row" id="cu-tipos"><label class="check"><input type="checkbox" data-tipo="agua"><span>água</span></label><label class="check"><input type="checkbox" data-tipo="refeicao"><span>refeição</span></label><label class="check"><input type="checkbox" data-tipo="trabalho"><span>trabalho</span></label><label class="check"><input type="checkbox" data-tipo="descanso"><span>descanso</span></label></div>
+          <div class="set-row"><label class="check"><input type="checkbox" id="cu-br-ligado"><span>Briefing da manhã às</span></label><input type="time" id="cu-br-hora" class="mini-input t" aria-label="Hora do briefing"><button type="button" id="cu-br-ouvir" class="tune-btn">OUVIR AGORA</button></div>
+          <div class="chk-row" id="cu-alertas"><span>Avisar:</span><label class="check"><input type="checkbox" data-alerta="chuva"><span>chuva</span></label><label class="check"><input type="checkbox" data-alerta="compromissos"><span>compromissos</span></label><label class="check"><input type="checkbox" data-alerta="pc_quente"><span>PC quente</span></label></div>
+          <p class="set-note" id="cu-note">Nunca fala no silêncio, no modo dormir nem com jogo na frente. Temperatura só de leitura real do PC.</p>
+        </article>
+        <article class="hud panel" id="cfg-modo-card"><header><svg class="ico"><use href="#i-swap"/></svg><span>MODO E ROTINAS</span><strong id="mo-summary">--</strong></header>
+          <div class="set-row"><span>Modo</span><div class="seg" id="mo-modo" role="group" aria-label="Modo"><button type="button" data-modo="normal">NORMAL</button><button type="button" data-modo="trabalho">TRABALHO</button><button type="button" data-modo="dormir">DORMIR</button></div></div>
+          <ul class="v12-list" id="mo-rotinas" aria-label="Rotinas"></ul>
+          <p class="set-note">Diga a frase da rotina ("modo trabalho", "vou dormir") ou toque em RODAR. Para editar, peça à Íris ou mude config\rotinas.json no PC.</p>
+        </article>
+        <article class="hud panel" id="cfg-desp-card"><header><svg class="ico"><use href="#i-bell"/></svg><span>DESPERTADORES E LEMBRETES</span><strong id="de-summary">--</strong></header>
+          <ul class="v12-list" id="de-lista" aria-label="Despertadores"></ul>
+          <form class="set-row wrap" id="de-form" novalidate><input id="de-rotulo" class="mini-input" maxlength="80" placeholder="Nome (ex.: Acordar)" aria-label="Nome"><input id="de-hora" type="time" class="mini-input t" aria-label="Hora" required><select id="de-dias" class="mini-select" aria-label="Dias"><option value="todos">todo dia</option><option value="uteis">seg a sex</option><option value="fim de semana">fim de semana</option><option value="seg,qua,sex">seg, qua, sex</option></select><select id="de-tipo" class="mini-select" aria-label="Tipo"><option value="alarme">alarme</option><option value="lembrete">lembrete</option></select><button type="submit" class="tune-btn">+ CRIAR</button></form>
+          <ul class="v12-list" id="ti-lista" aria-label="Timers"></ul>
+          <form class="set-row" id="ti-form" novalidate><span>Timer</span><input id="ti-min" type="number" class="mini-input n" min="1" max="720" value="10" aria-label="Minutos"><span>min</span><input id="ti-rotulo" class="mini-input" maxlength="40" placeholder="nome (opcional)" aria-label="Nome do timer"><button type="submit" class="tune-btn">▶ INICIAR</button></form>
+        </article>
+        <article class="hud panel" id="cfg-notas-card"><header><svg class="ico"><use href="#i-mic"/></svg><span>NOTAS</span><strong id="no-summary">--</strong></header>
+          <ul class="v12-list" id="no-lista" aria-label="Notas"></ul>
+          <form class="set-row" id="no-form" novalidate><input id="no-texto" class="mini-input grow" maxlength="1000" placeholder="Anotar… (ou diga: Íris, anota…)" aria-label="Nova nota"><button type="submit" class="tune-btn">+ NOTA</button></form>
+        </article>
+        <article class="hud panel" id="cfg-integ-card"><header><svg class="ico"><use href="#i-eye"/></svg><span>INTEGRAÇÕES</span><strong id="in-summary">--</strong></header>
+          <div class="chk-col" id="in-apis"><label class="check"><input type="checkbox" data-api="clima"><span>Clima (Open-Meteo, grátis)</span></label><label class="check"><input type="checkbox" data-api="cotacao"><span>Cotação do dólar/euro (grátis)</span></label><label class="check"><input type="checkbox" data-api="busca_web"><span>Internet: busca na web e leitura de páginas (Anthropic, ~US$ 0,01 por busca)</span></label><label class="check"><input type="checkbox" data-api="especialista"><span>Especialista (modelo mais forte, mais caro)</span></label></div>
+          <div class="set-row"><span>Buscas/dia</span><input type="number" id="in-lim-busca" class="mini-input n" min="0" max="200" aria-label="Buscas na web por dia"><span>Especialista/dia</span><input type="number" id="in-lim-esp" class="mini-input n" min="0" max="100" aria-label="Perguntas ao especialista por dia"></div>
+          <dl class="kv kv-list"><div><dt>USO HOJE</dt><dd id="in-uso">--</dd></div></dl>
+          <ul class="v12-list" id="in-mcp" aria-label="Servidores MCP"></ul>
+          <p class="set-note">A internet (busca e leitura de páginas) vem LIGADA desde a v12.2; o resto começa desligado. Servidores MCP são cadastrados só no PC (config\integracoes.json); aqui só liga/desliga (ligar pede segurar o botão).</p>
+        </article>
+        <article class="hud panel" id="cfg-arq-card"><header><svg class="ico"><use href="#i-eye"/></svg><span>PASTAS QUE A ÍRIS PODE LER</span><strong id="ar-summary">--</strong></header>
+          <ul class="v12-list" id="ar-lista" aria-label="Pastas liberadas"></ul>
+          <div class="set-row wrap"><button type="button" id="ar-nav" class="tune-btn" aria-expanded="false" aria-controls="ar-nav-box">📁 NAVEGAR</button><input id="ar-caminho" class="mini-input grow" maxlength="250" placeholder="C:\Users\voce\Documents\Orcamentos" aria-label="Pasta no PC" autocomplete="off" spellcheck="false"><label class="check"><input type="checkbox" id="ar-escrita"><span>pode criar .txt/.md</span></label><button type="button" id="ar-add" class="hold tune-btn" title="Segure 1,5 s para liberar a pasta"><i class="fill" aria-hidden="true"></i><span>SEGURE P/ LIBERAR</span></button></div>
+          <div class="nav-box" id="ar-nav-box" hidden>
+            <div class="nav-head"><button type="button" id="ar-nav-up" class="mini-btn" aria-label="Pasta de cima">⬆</button><code id="ar-nav-path">Este PC</code></div>
+            <div class="nav-chips" id="ar-nav-chips" aria-label="Discos e atalhos"></div>
+            <ul class="nav-list" id="ar-nav-list" aria-label="Pastas"></ul>
+            <div class="set-row wrap"><span id="ar-nav-msg" class="nav-msg">Toque numa pasta para entrar. Só nomes de pastas aparecem (nada de arquivos).</span><button type="button" id="ar-nav-usar" class="tune-btn" disabled>USAR ESTA PASTA</button></div>
+          </div>
+          <p class="set-note">Nenhuma pasta vem liberada. Só leitura, a não ser que marque. Pastas do sistema, a pasta do RANNOV e nomes com senha/chave são recusados.</p>
+        </article>
+        <article class="hud panel" id="cfg-sites-card"><header><svg class="ico"><use href="#i-swap"/></svg><span>SITES E PROGRAMAS</span><strong id="si-summary">--</strong></header>
+          <ul class="v12-list" id="si-lista" aria-label="Sites e programas que a Íris pode abrir"></ul>
+          <form class="set-row wrap" id="si-form" novalidate><input id="si-nome" class="mini-input" maxlength="30" placeholder="nome (ex.: banco)" aria-label="Nome do site"><input id="si-url" class="mini-input grow" maxlength="300" placeholder="https://…" aria-label="Endereço" autocomplete="off" spellcheck="false"><button type="submit" class="tune-btn">+ SITE</button></form>
+          <p class="set-note">A Íris só abre o que está nesta lista. Programas novos: só editando config\abrir.json no PC.</p>
+        </article>
+      </div>
+      <div class="panel-info set-grid casa-grid" data-subview="casa" hidden>
+        <article class="hud panel" id="cs-card"><header><svg class="ico"><use href="#i-house"/></svg><span>CONECTORES DA CASA</span><strong id="cs-summary">--</strong></header>
+          <dl class="kv kv-list"><div><dt>TUYA (tinytuya)</dt><dd id="cs-lib">--</dd></div><div><dt>APARELHOS</dt><dd id="cs-n">--</dd></div></dl>
+          <div class="set-row"><label class="check"><input type="checkbox" id="cs-ligada"><span>Casa inteligente ligada (a Íris e a aba CONTROLE > CASA usam)</span></label></div>
+          <div class="set-row"><span>Procurar aparelhos Tuya na rede de casa (uns 15 s)</span><button type="button" id="cs-varrer" class="tune-btn">PROCURAR NA REDE</button></div>
+          <ul class="v12-list" id="cs-achados" aria-label="Aparelhos achados na rede"></ul>
+          <p class="set-note">Só rede de casa (nada de nuvem). Marcas que usam Tuya/Smart Life: Elgin, Positivo, Nova Digital, Primebraz… A procura acha o ID e o IP; a CHAVE LOCAL (local_key) vem do assistente do tinytuya (veja o LEIA-ME) e fica só no PC, em config\casa.json.</p>
+        </article>
+        <article class="hud panel" id="cs-form-card"><header><svg class="ico"><use href="#i-house"/></svg><span>ADICIONAR / EDITAR APARELHO</span><strong id="cs-form-modo">NOVO</strong></header>
+          <form id="cs-form" class="cs-form" novalidate autocomplete="off">
+            <label>Nome<input id="cs-nome" class="mini-input" maxlength="40" placeholder="Luz da sala" required></label>
+            <label>Tipo<select id="cs-tipo" class="mini-select"><option value="luz">Lâmpada</option><option value="tomada">Tomada</option><option value="interruptor">Interruptor</option></select></label>
+            <label>ID do aparelho<input id="cs-id" class="mini-input" maxlength="40" placeholder="ebxxxxxxxxxxxxxxxx" spellcheck="false" required></label>
+            <label>IP na rede<input id="cs-ip" class="mini-input" maxlength="15" placeholder="192.168.0.50" inputmode="decimal" spellcheck="false" required></label>
+            <label>Chave local<input id="cs-chave" type="password" class="mini-input" maxlength="32" placeholder="16 caracteres" autocomplete="new-password" spellcheck="false"></label>
+            <label>Versão<select id="cs-versao" class="mini-select"><option>3.3</option><option>3.4</option><option>3.5</option><option>3.1</option><option>3.2</option></select></label>
+            <div class="set-row wrap"><button type="submit" class="tune-btn">SALVAR</button><button type="button" id="cs-limpar" class="mini-btn">LIMPAR</button></div>
+          </form>
+          <p class="set-note">Editando: deixe a chave em branco para manter a guardada. A chave nunca volta para o celular.</p>
+        </article>
+        <article class="hud panel" id="cs-lista-card"><header><svg class="ico"><use href="#i-house"/></svg><span>APARELHOS CADASTRADOS</span><strong id="cs-lista-n">--</strong></header>
+          <ul class="v12-list cs-lista" id="cs-lista" aria-label="Aparelhos cadastrados"></ul>
+          <p class="set-note">TESTAR lê o aparelho agora pela rede. Se não responder, aparece "sem resposta" (nunca um estado inventado). A Íris comanda pelo nome: "Íris, apaga a luz da sala".</p>
+        </article>
+      </div>
+      <div class="panel-info set-grid ias-grid" data-subview="ias" hidden>
+        <article class="hud panel" id="ia-uso-card"><header><span class="mini-orb" aria-hidden="true"></span><span>USO E CUSTO</span><strong id="ias-summary">--</strong><button type="button" id="ia-reload" class="mini-btn reload-btn" title="Ler de novo" aria-label="Ler de novo">↻</button></header>
+          <table class="ia-tab" aria-label="Totais"><thead><tr><th></th><th>HOJE</th><th>7 DIAS</th><th>MÊS</th></tr></thead><tbody id="ia-totais"></tbody></table>
+          <p class="set-note" id="ia-precos">--</p>
+        </article>
+        <article class="hud panel" id="ia-saldo-card"><header><span class="mini-orb" aria-hidden="true"></span><span>CRÉDITO E ORÇAMENTO</span><strong id="ia-saldo">--</strong></header>
+          <dl class="kv kv-list"><div><dt>SALDO NA ANTHROPIC</dt><dd><span id="ia-saldo-txt">indisponível</span> · <a id="ia-saldo-link" href="https://console.anthropic.com/settings/billing" target="_blank" rel="noopener noreferrer">ver no console</a></dd></div>
+            <div><dt>GASTO ESTIMADO NO MÊS</dt><dd id="ia-gasto">--</dd></div></dl>
+          <div class="ia-barra" aria-hidden="true"><i id="ia-barra"></i></div>
+          <div class="set-row"><span>Orçamento mensal (US$)</span><input type="number" id="ia-orc" class="mini-input n" min="0" max="10000" step="0.5" placeholder="sem" aria-label="Orçamento mensal em dólares"></div>
+          <p class="set-note">A Anthropic não informa o saldo pela chave normal da API: confira créditos e fatura no console. O orçamento aqui é só para comparar com a ESTIMATIVA.</p>
+        </article>
+        <article class="hud panel" id="ia-modelos-card"><header><span class="mini-orb" aria-hidden="true"></span><span>QUEM TRABALHA</span><strong id="ia-cerebro">--</strong></header>
+          <dl class="kv kv-list" id="ia-modelos"></dl>
+        </article>
+        <article class="hud panel" id="ia-recentes-card"><header><span class="mini-orb" aria-hidden="true"></span><span>ÚLTIMOS PEDIDOS</span><strong id="ia-recentes-n">--</strong></header>
+          <ul class="v12-list ia-lista" id="ia-recentes" aria-label="Últimos pedidos às IAs"></ul>
+        </article>
+      </div>
+      <p id="settings-status" class="status-line" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- ===== Modo Jogar ===== -->
+    <section class="view game" data-view="game" hidden>
+      <div class="heading game-bar">
+        <button type="button" class="nav-button back-button" data-view-target="home">◀ VOLTAR</button>
+        <div class="subtabs" role="tablist" aria-label="Modo Jogar">
+          <button type="button" role="tab" data-gtab="live" class="is-active" aria-selected="true">AO VIVO</button>
+          <button type="button" role="tab" data-gtab="tune" aria-selected="false">AJUSTES</button>
+          <button type="button" role="tab" data-gtab="free" aria-selected="false">LIBERAR RECURSOS</button>
+        </div>
+        <button type="button" class="switch-btn" id="game-switch" data-switch-open title="Trocar a janela da frente no PC"><svg class="ico"><use href="#i-swap"/></svg>TELAS</button>
+        <p id="game-status" class="hud">Lendo estado geral…</p>
+      </div>
+      <div class="game-live" data-gsub="live">
+        <div class="gl-top">
+          <article class="hud now-card" id="now-card" data-state="unavailable">
+            <div class="now-art" id="now-art"><span class="ph" id="now-initial">?</span></div>
+            <div class="now-main">
+              <header><span class="now-k"><svg class="ico"><use href="#i-pad"/></svg>JOGANDO AGORA</span><em class="state-tag" id="now-tag">○ PROCURANDO</em></header>
+              <strong id="now-name" class="now-name">Procurando jogo…</strong>
+              <p class="now-meta"><span id="now-origin">--</span><span id="now-time">--</span></p>
+              <div class="now-proc">
+                <span class="now-num"><i>CPU DO JOGO</i><b id="now-cpu">--</b></span>
+                <span class="now-num"><i>RAM DO JOGO</i><b id="now-ram">--</b></span>
+                <span class="now-num" id="now-mode-wrap"><i>MODO JOGO</i><b id="now-mode">--</b></span>
+              </div>
+            </div>
+          </article>
+          <article class="hud fps-card" data-card="fps" data-state="unavailable">
+            <header><span><svg class="ico"><use href="#i-perf"/></svg>FPS</span><em class="state-tag" data-state-tag="fps">○ AGUARDANDO</em></header>
+            <div class="fps-body">
+              <strong data-field="fps">--</strong>
+              <dl class="fps-sub">
+                <div><dt>FRAMETIME</dt><dd id="ft-value">--</dd></div>
+                <div><dt>1% LOW</dt><dd id="low-value">--</dd></div>
+              </dl>
+            </div>
+            <p class="sub"><small data-field="fps-note">--</small></p>
+          </article>
+        </div>
+        <div class="gl-metrics">
+          <article class="hud gm" data-card="gpu-usage" data-state="unavailable"><span class="gm-k"><svg class="ico"><use href="#i-gpu"/></svg>GPU</span><b data-field="gpu-usage">--</b><small id="gm-gpu-name">--</small></article>
+          <article class="hud gm" data-card="vram" data-state="unavailable"><span class="gm-k"><svg class="ico"><use href="#i-vram"/></svg>VRAM</span><b data-field="vram">--</b><small data-field="vram-note">--</small></article>
+          <article class="hud gm" data-card="gpu-temperature" data-state="unavailable"><span class="gm-k"><svg class="ico"><use href="#i-temp"/></svg>GPU TEMP</span><b data-field="gpu-temperature">--</b><small id="gm-gpu-fan">--</small></article>
+          <article class="hud gm" id="gm-clock" data-state="unavailable"><span class="gm-k"><svg class="ico"><use href="#i-signal"/></svg>CLOCK GPU</span><b id="gm-clock-value">--</b><small id="gm-clock-mem">--</small></article>
+          <article class="hud gm" id="gm-power" data-state="unavailable"><span class="gm-k"><svg class="ico"><use href="#i-bolt"/></svg>GPU WATTS</span><b id="gm-power-value">--</b><small id="gm-power-limit">--</small></article>
+          <article class="hud gm" data-card="cpu-temperature" data-state="unavailable"><span class="gm-k"><svg class="ico"><use href="#i-temp"/></svg>CPU TEMP</span><b data-field="cpu-temperature">--</b><small id="gm-cpu-temp-note">--</small></article>
+          <article class="hud gm" data-card="cpu-usage" data-state="unavailable"><span class="gm-k"><svg class="ico"><use href="#i-cpu"/></svg>CPU</span><b data-field="cpu-usage">--</b><small id="gm-cpu-clock">--</small></article>
+          <article class="hud gm" data-card="ram" data-state="unavailable"><span class="gm-k"><svg class="ico"><use href="#i-ram"/></svg>RAM</span><b data-field="ram">--</b><small data-field="ram-note">--</small></article>
+        </div>
+        <div class="game-foot">
+          <div class="game-launch hud" id="game-launch">
+            <span class="gl-label"><svg class="ico"><use href="#i-play"/></svg>JOGAR</span>
+            <div id="game-strip" class="game-strip"><p class="empty">Procurando jogos…</p></div>
+            <div class="gl-ping" id="game-ping" data-state="unavailable"><i>PING</i><b id="game-ping-value">--</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="game-tune" data-gsub="tune" hidden>
+          <article class="hud panel tune" id="tune-plan" data-state="unavailable">
+            <header><svg class="ico"><use href="#i-bolt"/></svg><span>PLANO DE ENERGIA</span><button type="button" class="help-btn" data-help="plan" aria-expanded="false" aria-label="O que é plano de energia?">i</button><strong id="plan-summary">--</strong></header>
+            <p class="help-pop" data-help-pop="plan" hidden>É o modo de energia do Windows. <b>Alto desempenho</b> deixa CPU e placa sempre prontas: FPS mais estável, mas mais consumo e calor. <b>Equilibrado</b> é o normal do dia a dia. <b>Economia</b> poupa energia e pode baixar o FPS.</p>
+            <div class="seg wide" id="plan-buttons" role="group" aria-label="Plano de energia do Windows"></div>
+          </article>
+          <article class="hud panel tune" id="tune-prio" data-state="unavailable">
+            <header><svg class="ico"><use href="#i-cpu"/></svg><span>PRIORIDADE</span><button type="button" class="help-btn" data-help="prio" aria-expanded="false" aria-label="O que é prioridade?">i</button><strong id="prio-target" title="Jogo detectado (ou programa em primeiro plano)">--</strong></header>
+            <p class="help-pop" data-help-pop="prio" hidden>Diz ao Windows quem passa na frente quando a CPU está ocupada. <b>Alta</b> dá preferência ao jogo sobre programas em segundo plano. Não aumenta FPS por mágica: ajuda quando há outras coisas pesadas abertas. Alguns jogos com anti-cheat não deixam mudar.</p>
+            <div class="seg wide" id="prio-buttons" role="group" aria-label="Prioridade do programa em primeiro plano"></div>
+          </article>
+          <article class="hud panel tune" id="tune-mode" data-state="unavailable">
+            <header><svg class="ico"><use href="#i-pad"/></svg><span>MODO JOGO</span><button type="button" class="help-btn" data-help="mode" aria-expanded="false" aria-label="O que é o Modo jogo?">i</button><strong id="mode-summary">--</strong></header>
+            <p class="help-pop" data-help-pop="mode" hidden>Um toque faz os dois: plano <b>Alto desempenho</b> + prioridade <b>Alta</b> no jogo da frente. Tocando de novo (<b>REVERTER</b>), volta tudo como estava antes.</p>
+            <button type="button" id="mode-button" class="tune-btn" disabled>ATIVAR</button>
+          </article>
+        </div>
+      <article class="hud panel free-panel" id="free-panel" data-gsub="free" data-state="unavailable" hidden>
+        <header><svg class="ico"><use href="#i-broom"/></svg><span>EM SEGUNDO PLANO</span><button type="button" class="help-btn" data-help="free" aria-expanded="false" aria-label="O que é Liberar recursos?">i</button><strong id="free-summary">--</strong><button type="button" id="free-reload" class="mini-btn">ATUALIZAR</button></header>
+        <p class="help-pop" data-help-pop="free" hidden>Mostra programas pesados rodando escondidos (sem janela). Marque os que não precisa e <b>segure</b> o botão para fechar: sobra mais RAM e CPU para o jogo. Programas do Windows e o Rannov nunca aparecem.</p>
+        <ul id="free-list" class="open-list free-list"></ul>
+        <footer class="free-foot"><p id="free-note">Marque o que fechar. Programas do Windows e o próprio Rannov nunca aparecem aqui.</p>
+          <button type="button" id="free-run" class="hold danger" disabled><i class="fill" aria-hidden="true"></i><svg class="ico"><use href="#i-x"/></svg><span>FECHAR SELECIONADOS</span></button></footer>
+      </article>
+    </section>
+
+  </main>
+
+  <div id="game-modal" class="modal" hidden>
+    <div class="modal-box hud" role="dialog" aria-modal="true" aria-labelledby="game-modal-title">
+      <header><svg class="ico"><use href="#i-pad"/></svg><strong id="game-modal-title">ADICIONAR JOGO</strong><button type="button" class="modal-x" id="game-modal-close" aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button></header>
+      <div class="modal-add" id="game-modal-add">
+        <div class="pick-row">
+          <button type="button" id="game-pick" class="tune-btn"><svg class="ico"><use href="#i-folder"/></svg>PROCURAR NO PC</button>
+          <p>A janela de escolha abre <b>na tela do PC</b>, não no celular. Escolha um <b>.exe</b>, <b>.lnk</b> ou <b>.url</b>.</p>
+        </div>
+        <form id="game-path-form" class="path-form" novalidate>
+          <label>OU COLE O CAMINHO NO PC<input id="game-path" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="C:\Jogos\MeuJogo\jogo.exe" maxlength="400"></label>
+          <label>NOME (OPCIONAL)<input id="game-name" type="text" autocomplete="off" maxlength="40" placeholder="Como aparece no painel"></label>
+          <button type="submit" class="tune-btn">ADICIONAR</button>
+        </form>
+      </div>
+      <form class="modal-edit path-form" id="game-modal-edit" novalidate hidden>
+        <p class="edit-file">Arquivo: <b id="game-edit-file">--</b></p>
+        <label>NOME<input id="game-edit-name" type="text" autocomplete="off" maxlength="40"></label>
+        <button type="submit" class="tune-btn">SALVAR NOME</button>
+        <button type="button" id="game-remove" class="tune-btn danger">REMOVER DA LISTA</button>
+      </form>
+      <p id="game-modal-status" class="status-line" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div id="leve-banner" class="leve-banner" hidden role="status"><b>⚡ MODO LEVE LIGADO</b><span>Íris desligada (IA, voz, escuta e janela 3D) para não pesar o jogo. Temperatura e uso continuam.</span><button type="button" id="leve-off">RELIGAR A ÍRIS</button></div>
+  <div id="phone-modal" class="modal phone-modal" hidden>
+    <div class="modal-box hud" role="dialog" aria-modal="true" aria-labelledby="phone-title">
+      <header><span aria-hidden="true">📱</span><strong id="phone-title">CONECTAR CELULAR</strong><button type="button" class="modal-x" id="phone-close" aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button></header>
+      <div class="phone-tabs" role="tablist">
+        <button type="button" class="phone-tab is-on" data-phone-dest="/">PAINEL NO CELULAR</button>
+        <button type="button" class="phone-tab" data-phone-dest="/mouse">🖱 CELULAR VIRA MOUSE</button>
+      </div>
+      <div class="phone-body">
+        <div id="phone-qr" class="phone-qr" aria-label="QR code"><p class="empty">… gerando</p></div>
+        <div class="phone-info">
+          <p id="phone-how" class="phone-how">Abra a câmera do celular e aponte para o QR code. Entra direto, sem senha.</p>
+          <p class="phone-warn">O celular precisa estar no <b>mesmo Wi-Fi</b> da casa. Cada QR vale <b id="phone-min">10</b> min e funciona uma vez só.</p>
+          <div class="phone-acts">
+            <button type="button" id="phone-share" class="mini-btn">📤 COMPARTILHAR LINK</button>
+            <button type="button" id="phone-copy" class="mini-btn">📋 COPIAR</button>
+            <button type="button" id="phone-new" class="mini-btn">↻ NOVO QR</button>
+          </div>
+          <div id="phone-ios" class="phone-ios" hidden>
+            <button type="button" id="phone-safari" class="phone-mouse-here">🧭 ABRIR NO SAFARI (para virar app)</button>
+            <p class="phone-warn">No Safari: toque em <b>compartilhar</b> (quadrado com seta ↑) → <b>Adicionar à Tela de Início</b>.</p>
+          </div>
+          <a id="phone-mouse-here" class="phone-mouse-here" href="/mouse" hidden>🖱 USAR ESTE CELULAR COMO MOUSE</a>
+          <details class="phone-cert">
+            <summary>🔒 TIRAR O AVISO "SITE NÃO CONFIÁVEL" (1 vez só)</summary>
+            <p class="phone-warn">Para o 🎤 microfone e o colar com 1 toque. Leia este QR com o celular e siga os 3 passos da página.</p>
+            <div id="phone-cert-qr" class="phone-qr phone-qr-s"></div>
+          </details>
+          <p class="phone-addr-t">ENDEREÇO FIXO (com senha):</p>
+          <ul id="phone-addrs" class="phone-addrs"></ul>
+          <p id="phone-status" class="phone-status" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="switch-drawer" class="modal switch-drawer" hidden>
+    <div class="modal-box hud" role="dialog" aria-modal="true" aria-labelledby="switch-title">
+      <header><svg class="ico"><use href="#i-swap"/></svg><strong id="switch-title">TELAS DO PC</strong><em id="switch-summary">Lendo…</em><time class="upd" id="switch-upd"></time><button type="button" class="mini-btn screen-open-btn" data-screen-open title="Ver a tela do PC"><svg class="ico"><use href="#i-eye"/></svg>VER TELA</button><button type="button" id="switch-reload" class="mini-btn">↻ ATUALIZAR</button><button type="button" class="modal-x" id="switch-close" aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button></header>
+      <div id="screens" class="screens" aria-label="O que passa em cada tela, onde o som sai e qual microfone escuta"><p class="empty">… Lendo telas</p></div>
+      <h4 class="sw-sub">TRAZER PARA A FRENTE</h4>
+      <div id="switch-list" class="switch-list"></div>
+      <p id="switch-status" class="status-line" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- ===== v7: agenda ===== -->
+  <div id="agenda-modal" class="modal agenda-modal" hidden>
+    <div class="modal-box hud agenda-box" role="dialog" aria-modal="true" aria-labelledby="agenda-title">
+      <header><svg class="ico"><use href="#i-cal"/></svg><strong id="agenda-title">AGENDA</strong><em id="agenda-sum"></em>
+        <button type="button" class="mini-btn sound-chip" data-sound-unlock hidden>🔔 ATIVAR SOM</button>
+        <button type="button" class="modal-x" id="agenda-close" aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button></header>
+      <div class="agenda-body">
+        <section class="cal" aria-label="Calendário">
+          <div class="cal-head"><button type="button" class="mini-btn" id="cal-prev" aria-label="Mês anterior">‹</button><b id="cal-month">--</b><button type="button" class="mini-btn" id="cal-next" aria-label="Próximo mês">›</button><button type="button" class="mini-btn" id="cal-today">HOJE</button></div>
+          <div class="cal-grid" id="cal-grid" role="grid"></div>
+        </section>
+        <section class="day" aria-label="Dia escolhido">
+          <div class="day-head"><b id="day-title">--</b><button type="button" class="tune-btn" id="day-add-ev">+ EVENTO</button><button type="button" class="tune-btn" id="day-add-task">+ TAREFA</button></div>
+          <ul id="day-list" class="day-list"></ul>
+          <form id="ag-form" class="ag-form" novalidate hidden>
+            <div class="seg ag-type" role="group" aria-label="Tipo"><button type="button" data-ag-tipo="evento" class="is-active">EVENTO</button><button type="button" data-ag-tipo="tarefa">TAREFA</button></div>
+            <label class="field ag-title">TÍTULO<input id="ag-titulo" type="text" maxlength="120" autocomplete="off" required></label>
+            <label class="field">DIA<input id="ag-data" type="date" required></label>
+            <label class="field">HORA<input id="ag-hora" type="time"></label>
+            <label class="field">LEMBRETE<select id="ag-lembrete" class="mini-select"><option value="">sem alarme</option><option value="0">na hora</option><option value="5">5 min antes</option><option value="10">10 min antes</option><option value="15">15 min antes</option><option value="30">30 min antes</option><option value="60">1 h antes</option><option value="120">2 h antes</option><option value="1440">1 dia antes</option></select></label>
+            <label class="field">REPETIR<select id="ag-repetir" class="mini-select"><option value="nao">não repete</option><option value="diario">todo dia</option><option value="semanal">toda semana</option></select></label>
+            <label class="field ag-notes">NOTAS<textarea id="ag-notas" rows="2" maxlength="1000"></textarea></label>
+            <div class="ag-acts"><button type="submit" class="tune-btn primary">SALVAR</button><button type="button" class="tune-btn" id="ag-cancel">CANCELAR</button><button type="button" class="tune-btn danger" id="ag-delete" hidden>APAGAR</button></div>
+          </form>
+        </section>
+      </div>
+      <p id="agenda-status" class="status-line" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- ===== v7: alarme ===== -->
+  <div id="alarm-overlay" class="alarm-overlay" role="alertdialog" aria-modal="true" aria-labelledby="alarm-title" hidden>
+    <div class="alarm-box">
+      <div class="alarm-bell" aria-hidden="true"><svg class="ico"><use href="#i-bell"/></svg></div>
+      <span class="alarm-k" id="alarm-kind">LEMBRETE</span>
+      <strong id="alarm-title">--</strong>
+      <p id="alarm-when">--</p>
+      <p id="alarm-notes"></p>
+      <div class="alarm-acts"><button type="button" class="tune-btn" data-snooze="5">SONECA 5 MIN</button><button type="button" class="tune-btn" data-snooze="10">10 MIN</button><button type="button" class="tune-btn primary" id="alarm-dismiss">DISPENSAR</button></div>
+      <button type="button" class="alarm-sound" id="alarm-sound" data-sound-unlock hidden>🔇 Toque aqui para ativar o som neste aparelho</button>
+      <em id="alarm-more"></em>
+    </div>
+  </div>
+
+  <!-- ===== v7: Íris (chat) ===== -->
+  <div id="luther-drawer" class="modal luther-drawer" hidden>
+    <div class="modal-box hud luther-box" role="dialog" aria-modal="true" aria-labelledby="luther-title">
+      <header><span class="mini-orb" aria-hidden="true"></span><strong id="luther-title">ÍRIS</strong><em id="luther-sum">assistente</em><em id="luther-brain" class="brain-badge" hidden>--</em>
+        <button type="button" id="luther-modo" class="mini-btn" aria-pressed="false" title="Íris em tela cheia, fixa (sai com × ou Esc)">TELA CHEIA</button>
+        <button type="button" id="luther-clear" class="mini-btn">LIMPAR</button>
+        <button type="button" class="modal-x" id="luther-close" aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button></header>
+      <div class="luther-quick" id="luther-quick">
+        <button type="button" class="chip" data-ask="Como está o PC agora?">Como está o PC?</button>
+        <button type="button" class="chip" data-ask="O que eu tenho na agenda hoje e amanhã?">Minha agenda</button>
+        <button type="button" class="chip" data-screen-open>Ver a tela</button>
+        <button type="button" class="chip" data-ask="Quais saídas de som eu tenho?">Saídas de som</button>
+      </div>
+      <ol id="luther-log" class="luther-log" aria-live="polite"></ol>
+      <form id="luther-form" class="luther-form" novalidate>
+        <button type="button" id="luther-mic" class="mic-btn" aria-label="Falar com a Íris"><svg class="ico"><use href="#i-mic"/></svg></button>
+        <input id="luther-input" type="text" maxlength="2000" placeholder="Fale ou escreva para a Íris…" autocomplete="off" enterkeyhint="send" aria-label="Mensagem para a Íris">
+        <button type="submit" id="luther-send" class="tune-btn primary" aria-label="Enviar"><svg class="ico"><use href="#i-send"/></svg></button>
+      </form>
+      <p id="luther-hint" class="set-note" hidden></p>
+    </div>
+  </div>
+
+  <!-- ===== v7: tela "Jarvis" (aparece em todos os aparelhos) ===== -->
+  <div id="jarvis" class="jarvis" data-state="inativo" hidden>
+    <!-- v11: núcleo giroscópico 3D (luther-core.js, Three.js local). Sem WebGL fica a bola .j-orb (CSS). -->
+    <div class="j-stage" id="jarvis-stage" aria-hidden="true"></div>
+    <div class="j-orb" aria-hidden="true"><i class="j-ring r1"></i><i class="j-ring r2"></i><i class="j-ring r3"></i><i class="j-core"></i><i class="j-bars"><b></b><b></b><b></b><b></b><b></b></i></div>
+    <div class="j-txt" aria-live="polite">
+      <span class="j-name">ÍRIS</span>
+      <span class="j-state" id="jarvis-state">OUVINDO…</span>
+      <p class="j-user" id="jarvis-user"></p>
+      <p class="j-reply" id="jarvis-reply"></p>
+      <div class="j-acts"><button type="button" class="tune-btn" id="jarvis-chat">CHAT</button><button type="button" class="tune-btn" id="jarvis-stop" hidden>PARAR</button><button type="button" class="tune-btn" id="jarvis-close">FECHAR</button></div>
+    </div>
+    <!-- v11: no modo voz não há texto nem botões; fecha com Esc, tocando no fundo ou neste × quase invisível -->
+    <button type="button" class="j-x" id="jarvis-x" aria-label="Fechar a Íris" title="Fechar (Esc)">×</button>
+  </div>
+
+  <!-- ===== v7: ver a tela do PC ===== -->
+  <div id="screen-modal" class="modal screen-modal" hidden>
+    <div class="modal-box hud screen-box" role="dialog" aria-modal="true" aria-labelledby="screen-title">
+      <header><svg class="ico"><use href="#i-eye"/></svg><strong id="screen-title">TELA DO PC</strong>
+        <div class="seg" id="screen-mons" role="group" aria-label="Monitor"></div>
+        <label class="check mini"><input type="checkbox" id="screen-auto"><span>AUTO</span></label>
+        <time class="upd" id="screen-upd"></time>
+        <button type="button" id="screen-explain" class="mini-btn" title="Pedir à Íris para explicar o que está na tela">EXPLICAR</button>
+        <button type="button" id="screen-reload" class="mini-btn reload-btn" aria-label="Capturar de novo" title="Capturar de novo">↻</button>
+        <button type="button" class="modal-x" id="screen-close" aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button></header>
+      <div class="screen-stage" id="screen-stage"><img id="screen-img" alt="Tela do PC" draggable="false" hidden><p id="screen-msg" class="empty">…</p></div>
+      <p class="set-note screen-note">Pinça (ou roda do mouse) amplia · toque duplo volta ao normal · AUTO atualiza a cada 3 s. Jogos em tela cheia exclusiva podem aparecer pretos.</p>
+    </div>
+  </div>
+
+  <div id="power-pending" class="power-pending hud" role="alertdialog" aria-labelledby="power-pending-label" hidden>
+    <span>AÇÃO AGENDADA NO PC</span>
+    <strong id="power-pending-label">--</strong>
+    <button type="button" id="power-cancel">CANCELAR</button>
+  </div>
+  <script src="/assets/app.js?v=12.4" defer></script>
+  <script src="/assets/luther.js?v=13.1" defer></script>
+  <script src="/assets/v12.js?v=12.4" defer></script>
+  <script src="/assets/v122.js?v=12.4" defer></script>
+  <script src="/assets/iris-face.js?v=13.1" defer></script>
+</body>
+</html>

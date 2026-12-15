@@ -1,0 +1,33 @@
+# Segredos e dados pessoais (nunca versionar)
+config/
+dados/
+logs/
+cache/
+senha.hash
+*.key
+*.pem
+*.token
+.env
+.env.*
+
+# Modelos e vozes (baixados à parte, ver README)
+modelos/
+piper/
+iris-voz/amostras/
+*.wav
+*.ogg
+*.onnx
+*.bin
+*.mdl
+*.fst
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Sistema
+Thumbs.db
+.DS_Store
+*.log

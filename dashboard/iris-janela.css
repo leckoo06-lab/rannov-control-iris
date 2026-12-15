@@ -1,0 +1,7 @@
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: default; }
+#jarvis { background: #000; }
+#jarvis .j-x { opacity: .18; }
+#jarvis .j-x:hover { opacity: .9; }
+/* na janela própria o canvas já tem fundo preto: sem mistura "screen" nem máscara (evita fundo cinza) */
+#jarvis .j-stage .j-canvas.iris-holo { mix-blend-mode: normal !important; -webkit-mask-image: none !important; mask-image: none !important; }
+#jarvis .j-stage { position: absolute !important; inset: 0 !important; width: auto !important; aspect-ratio: auto !important; }

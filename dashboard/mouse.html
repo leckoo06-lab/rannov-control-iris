@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#080D14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Mouse do PC · RANNOV</title>
+<link rel="icon" href="/assets/icon.svg">
+<link rel="stylesheet" href="/assets/mouse.css">
+</head><body>
+<header>
+  <a href="/" class="voltar">‹ PAINEL</a>
+  <b>🖱 MOUSE DO PC</b>
+  <span id="estado" class="estado">CONECTANDO…</span>
+</header>
+<div id="pad" class="pad">
+  <p class="dica">1 dedo arrasta = move<br>toque = clique · 2 dedos tocam = botão direito<br>2 dedos arrastam = rolar · segure = arrastar</p>
+</div>
+<div class="botoes">
+  <button data-c="esq">ESQUERDO</button>
+  <button data-c="meio" class="meio">●</button>
+  <button data-c="dir">DIREITO</button>
+</div>
+<div class="ditado">
+  <button id="mic-btn" class="mic-btn">🎤 MANDAR ÁUDIO</button>
+  <label class="enter-op"><input type="checkbox" id="mic-enter"> ENTER no fim</label>
+</div>
+<p id="mic-txt" class="mic-txt">Toque, fale, toque de novo: o que você falar é digitado no PC (ex.: pesquisa no YouTube).</p>
+<div class="extras">
+  <button id="teclado-btn">⌨ TECLADO</button>
+  <button data-k="volume_menos">🔉</button>
+  <button data-k="mudo">🔇</button>
+  <button data-k="volume_mais">🔊</button>
+  <button data-k="play">⏯</button>
+</div>
+<div id="teclado" class="teclado" hidden>
+  <input id="texto" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Digite aqui — vai direto para o PC">
+  <div class="teclas">
+    <button data-k="apagar">⌫</button><button data-k="esc">ESC</button><button data-k="tab">TAB</button>
+    <button data-k="esquerda">←</button><button data-k="cima">↑</button><button data-k="baixo">↓</button><button data-k="direita">→</button>
+    <button data-k="enter" class="enter">ENTER</button>
+  </div>
+</div>
+<details class="clip" id="clip">
+  <summary>📋 COPIAR E COLAR (celular ↔ PC)</summary>
+  <label class="enter-op"><input type="checkbox" id="clip-colar" checked> já colar onde o cursor do PC estiver</label>
+  <button id="clip-ler" class="clip-big">📋 COLAR O QUE COPIEI NO CELULAR</button>
+  <textarea id="clip-texto" rows="2" placeholder="…ou cole/escreva aqui e toque em ENVIAR"></textarea>
+  <div class="clip-row">
+    <button id="clip-enviar">➜ ENVIAR TEXTO</button>
+    <label class="clip-file">📎 FOTO / ARQUIVO<input type="file" id="clip-arq" multiple hidden></label>
+  </div>
+  <button id="clip-pc" class="clip-big">⬇ TRAZER O QUE ESTÁ COPIADO NO PC</button>
+  <div id="clip-res" class="clip-res"></div>
+</details>
+<label class="vel">VELOCIDADE <input id="vel" type="range" min="1" max="5" step="0.5" value="2.5"></label>
+<script src="/assets/mouse.js"></script>
+</body></html>
